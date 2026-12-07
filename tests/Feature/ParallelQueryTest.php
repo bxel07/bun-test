@@ -10,7 +10,7 @@ use Yogi\ParallelQuery\ParallelQuery;
 
 /*
 |--------------------------------------------------------------------------
-| These tests hit a REAL PostgreSQL (see docker-compose.yml / phpunit.xml).
+| These tests hit a REAL PostgreSQL (see compose.yml / phpunit.xml).
 |
 | RefreshDatabase is deliberately NOT used: it would (a) keep an open
 | transaction, which DB::parallel() refuses, and (b) hide uncommitted rows

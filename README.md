@@ -27,12 +27,13 @@ namespace `Yogi\ParallelQuery`.
 # 1. Dependencies
 composer install
 
-# 2. App key + env (DB defaults point at the docker Postgres below)
+# 2. App key + env (DB defaults point at the Postgres container below)
 cp .env.example .env
 php artisan key:generate
 
-# 3. Start PostgreSQL
-docker compose up -d
+# 3. Start PostgreSQL (Podman)
+podman compose up -d
+# (plain Docker works too: `docker compose up -d` — same compose.yml)
 
 # 4. Migrate (creates the demo `posts` table used by the tests)
 php artisan migrate
@@ -144,7 +145,7 @@ handles escaped `''` quotes).
 `php artisan parallel:bench {--queries=5} {--delay=0.2}` runs N
 `select pg_sleep(delay), n` queries with **both** engines and prints the totals.
 
-Measured on the bundled docker Postgres 16:
+Measured on the bundled Postgres 16 container (Podman):
 
 ```
 $ php artisan parallel:bench
