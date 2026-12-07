@@ -1,0 +1,31 @@
+{
+    "name": "yogi/laravel-parallel-query",
+    "description": "Prototype DB::parallel(): run independent SELECT queries concurrently in one request on Laravel + PostgreSQL.",
+    "type": "library",
+    "license": "MIT",
+    "version": "0.1.0",
+    "autoload": {
+        "psr-4": {
+            "Yogi\\ParallelQuery\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^13.0",
+        "illuminate/database": "^13.0",
+        "illuminate/console": "^13.0",
+        "amphp/postgres": "^2.2"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Yogi\\ParallelQuery\\ParallelQueryServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
